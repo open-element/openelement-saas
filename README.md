@@ -1,6 +1,6 @@
 # openElement Workspace
 
-[Visit Workspace](https://saas.openelement.org/) · [Try a client review](https://saas.openelement.org/demo/) · [Try local notes](https://saas.openelement.org/demo/notes.html)
+[Visit Workspace](https://saas.openelement.org/) · [Open workspace](https://saas.openelement.org/demo/) · [Try local notes](https://saas.openelement.org/demo/notes.html)
 
 A full-stack SaaS reference app built with openElement. The source includes
 Supabase accounts, team permissions, private file storage, real-time notes
@@ -14,16 +14,16 @@ and Stripe payments. Cloudflare Workers handle background processing.
 | Interactive islands | [Live notes](./app/islands/notes-live.tsx) | The island reuses server-rendered rows and manages the live connection as it mounts and unmounts. |
 | Server actions | [Workspaces route](./app/routes/workspaces.tsx) | HTML forms submit to named actions for creating and joining a workspace. |
 
-## Try the browser demos
+## Open the local workspace
 
-These standalone demos run separately from the full-stack example.
-Client review is a browser exercise only. The backend has no review service.
+Open the [studio workspace](https://saas.openelement.org/demo/) and start
+on **Overview**. Track project progress, assign team members and manage
+files for client delivery. Add an image or PDF, leave feedback, upload a
+revision, approve the final version and export the delivery checklist.
 
-In the [design studio sandbox](./public/demo/index.html), try both sides of
-a client review. Add an image or PDF, leave feedback, upload a revision,
-approve the final version and export the delivery checklist. Files and review
-history stay in IndexedDB in this browser. The sandbox sends no invitations
-and uploads nothing to the cloud.
+The workspace runs in your browser, separately from the full-stack app.
+Files and review history stay in IndexedDB. Assignments send no invitations.
+The demo has no cloud sync or checkout, and the backend has no review service.
 
 The [notes editor](./public/demo/notes.html) lets you create, search and
 delete notes. It saves them in local storage.
@@ -43,7 +43,7 @@ pnpm run build
 OPEN_ELEMENT_HOST=localhost OPEN_ELEMENT_PORT=4173 pnpm run start
 ```
 
-Open `http://localhost:4173/demo/` to try the studio sandbox. Stop the server before
+Open `http://localhost:4173/demo/` to open the workspace overview. Stop the server before
 starting the account-backed app on the same port.
 
 ## Connect Supabase

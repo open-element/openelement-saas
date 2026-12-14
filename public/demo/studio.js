@@ -1,6 +1,6 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const main = document.querySelector("main");
+const main = $("studio");
 const dialog = document.querySelector("dialog");
 const sample = (name, status, text) => ({
   name,
@@ -68,6 +68,7 @@ function save() {
       return;
     }
     store.put(projects, "projects");
+    store.put(members, "members");
     store.put(expected + 1, "revision");
   };
   tx.oncomplete = () => {
@@ -87,13 +88,23 @@ function select(control, values, index) {
 function choose(next) {
   item = next;
   version = current();
-  render();
+  visit(project, item);
 }
 function openProject(next) {
   project = next;
   choose(project.items[0]);
 }
 function render() {
+  if (main.hidden) {
+    dashboard();
+    return;
+  }
+  $("assign").hidden = !item;
+  select(
+    $("owner"),
+    ["Unassigned", ...members.map((m) => m.name)],
+    members.findIndex((m) => m.name === item?.owner) + 1,
+  );
   select(
     $("projects"),
     projects.map((p) => p.name),
@@ -178,7 +189,7 @@ function render() {
 $("projects").onchange = (e) => openProject(projects[e.target.value]);
 $("history").onchange = (e) => {
   version = item.versions[e.target.value];
-  render();
+  visit(project, item, version);
 };
 function create(isProject) {
   $("new").reset();
@@ -280,8 +291,8 @@ $("export").onclick = () => {
 function start(data) {
   if (data) projects = data;
   if (!db) $("saved").textContent = "Storage unavailable. Download files before leaving.";
-  openProject(projects[0]);
-  main.hidden = false;
+  window.addEventListener("hashchange", route);
+  route();
 }
 try {
   const request = indexedDB.open("oe-delivery-studio", 1);
@@ -291,8 +302,10 @@ try {
     const tx = request.result.transaction("studio");
     const store = tx.objectStore("studio");
     const data = store.get("projects");
+    const roster = store.get("members");
     const stamp = store.get("revision");
     tx.oncomplete = () => {
+      members = roster.result ?? [];
       db = request.result;
       revision = stamp.result ?? 0;
       start(data.result);

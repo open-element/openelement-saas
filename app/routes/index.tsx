@@ -4,22 +4,20 @@ export function HomePage(props: { cloud: boolean }) {
   return (
     <main class='home'>
       <section class='intro'>
-        <h1>openElement<br /><em>full-stack SaaS</em><br />example</h1>
-        <p>Explore the source for accounts, team permissions, private files, real-time notes and payments.</p>
+        <span class='example'>A full-stack SaaS example by openElement</span>
+        <h1>From brief<br />to <em>delivery.</em></h1>
+        <p>Track studio projects, assign team members and review file versions before handing work to clients.</p>
+        <div class='actions'>
+          <a class='primary' href='/demo/'>Open workspace</a>
+          <a href='https://github.com/open-element/openelement-saas'>View source</a>
+        </div>
+        <p class='hint'>Demo data stays in this browser. <a href='/demo/notes.html'>Try local notes</a></p>
         {props.cloud ? (
-          <div class='actions'>
-            <a class='primary' href='/login'>Sign in</a>
+          <div class='actions account-links'>
+            <a href='/login'>Sign in</a>
             <a href='/signup'>Create account</a>
           </div>
-        ) : (
-          <div>
-            <a class='primary' href='https://github.com/open-element/openelement-saas'>Explore the code</a>
-          </div>
-        )}
-        <p class='hint'>
-          Browser-only demos · <a href='/demo/'>Client review</a> and <a href='/demo/notes.html'>Notes</a>
-          <br />The review workflow runs locally without a backend.
-        </p>
+        ) : null}
       </section>
       <div class='folio' aria-hidden='true'>
         <div class='paper'>
@@ -31,7 +29,7 @@ export function HomePage(props: { cloud: boolean }) {
         <div class='folder'>Field studies</div>
       </div>
       <section class='reference'>
-        <h2>Inside the app</h2>
+        <h2>Inside the source</h2>
         <p>
           <a href='https://github.com/open-element/openelement-saas/blob/main/app/routes/notes.tsx'>Server rendering</a>
           Render personal notes on each request.

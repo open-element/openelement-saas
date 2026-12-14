@@ -37,7 +37,8 @@ for (const name of [
   'mark.svg', 'dunes.svg',
   'fonts/instrument-italic.woff2', 'fonts/instrument-LICENSE.txt',
   'fonts/inter.woff2', 'fonts/inter-LICENSE.txt',
-  'demo/index.html', 'demo/studio.css', 'demo/studio.js',
+  'demo/index.html', 'demo/dashboard.css', 'demo/dashboard.js',
+  'demo/studio.css', 'demo/studio.js',
   'demo/notes.html', 'demo/notes.css', 'demo/notes.js',
 ]) files.set(name, asset(name));
 

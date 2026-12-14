@@ -6,6 +6,8 @@
     <meta name="robots" content="noindex" />
     <title>Delivery studio · openElement Workspace</title>
     <link rel="stylesheet" href="./studio.css" />
+    <link rel="stylesheet" href="./dashboard.css" />
+    <script defer src="./dashboard.js"></script>
     <script defer src="./studio.js"></script>
   </head>
   <body>
@@ -13,15 +15,21 @@
       <a href="/" class="brand"
         ><img src="/mark.svg" width="28" height="28" alt="" /><b>openElement</b> Workspace</a
       >
-      <a href="./notes.html">Notes</a>
-      <a href="/">Home</a>
+      <nav aria-label="Workspace">
+        <a href="#overview">Overview</a>
+        <a href="#review">Review</a>
+        <a href="#files">Files</a>
+        <a href="#team">Team</a>
+        <a href="./notes.html">Notes</a>
+      </nav>
     </header>
     <noscript>Enable JavaScript to use the local studio.</noscript>
     <div class="notice">
       <strong>Local demo</strong> You play both sides of the review. Files stay in this browser.
       Nothing is sent to clients. <span role="status" id="saved"></span>
     </div>
-    <main hidden>
+    <main hidden id="dashboard"></main>
+    <main hidden id="studio">
       <aside>
         <label for="projects">Project</label>
         <select id="projects"></select>
@@ -31,6 +39,7 @@
           <button id="add" aria-label="Add deliverable">＋</button>
         </div>
         <div id="items"></div>
+        <label id="assign">Assigned to<select id="owner"></select></label>
         <button id="export">Export manifest ↓</button>
       </aside>
       <section>
@@ -47,7 +56,7 @@
         <button class="primary" id="pick">Upload version ↑</button>
         <small>PNG, JPG, WebP, GIF or PDF · 25 MB max</small>
       </section>
-      <section id="review">
+      <section id="panel">
         <label for="history">Version history</label>
         <select id="history"></select>
         <h2>Review</h2>
