@@ -6,7 +6,18 @@ A full-stack SaaS reference app built with openElement. The source includes
 Supabase accounts, team permissions, private file storage, real-time notes
 and Stripe payments. Cloudflare Workers handle background processing.
 
+## Explore the framework
+
+| Feature | Source | What to look for |
+| --- | --- | --- |
+| Server rendering (SSR) | [Notes route](./app/routes/notes.tsx) | A dynamic page loads the signed-in user’s notes for each request. |
+| Interactive islands | [Live notes](./app/islands/notes-live.tsx) | The island reuses server-rendered rows and manages the live connection as it mounts and unmounts. |
+| Server actions | [Workspaces route](./app/routes/workspaces.tsx) | HTML forms submit to named actions for creating and joining a workspace. |
+
 ## Try the browser demos
+
+These standalone demos run separately from the full-stack example.
+Client review is a browser exercise only. The backend has no review service.
 
 In the [design studio sandbox](./public/demo/index.html), try both sides of
 a client review. Add an image or PDF, leave feedback, upload a revision,

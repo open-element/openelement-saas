@@ -32,6 +32,7 @@ if (/\/client\/|\/assets\/|<script\b/i.test(home)) throw new Error('Unexpected h
 const css = asset('workspace.css').toString().replace(/@import url\(['"]\/account\.css['"]\);/, '');
 
 const files = new Map<string, string | Buffer>([['index.html', home], ['workspace.css', css]]);
+files.set('.assetsignore', '**/.DS_Store\n.DS_Store\n');
 for (const name of [
   'mark.svg', 'dunes.svg',
   'fonts/instrument-italic.woff2', 'fonts/instrument-LICENSE.txt',

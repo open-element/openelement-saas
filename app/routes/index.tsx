@@ -4,8 +4,8 @@ export function HomePage(props: { cloud: boolean }) {
   return (
     <main class='home'>
       <section class='intro'>
-        <h1>Designs for<br /><em>approval.</em></h1>
-        <p>Try a design studio’s client review. Add an image or PDF, upload a revision, leave feedback and approve the final file. Then export the delivery checklist.</p>
+        <h1>openElement<br /><em>full-stack SaaS</em><br />example</h1>
+        <p>Explore the source for accounts, team permissions, private files, real-time notes and payments.</p>
         {props.cloud ? (
           <div class='actions'>
             <a class='primary' href='/login'>Sign in</a>
@@ -13,10 +13,13 @@ export function HomePage(props: { cloud: boolean }) {
           </div>
         ) : (
           <div>
-            <a class='primary' href='/demo/'>Try a client review</a>
-            <p class='hint'>Saved in this browser only. No invitations or cloud sync.</p>
+            <a class='primary' href='https://github.com/open-element/openelement-saas'>Explore the code</a>
           </div>
         )}
+        <p class='hint'>
+          Browser-only demos · <a href='/demo/'>Client review</a> and <a href='/demo/notes.html'>Notes</a>
+          <br />The review workflow runs locally without a backend.
+        </p>
       </section>
       <div class='folio' aria-hidden='true'>
         <div class='paper'>
@@ -28,12 +31,19 @@ export function HomePage(props: { cloud: boolean }) {
         <div class='folder'>Field studies</div>
       </div>
       <section class='reference'>
-        <h2>Build with openElement</h2>
+        <h2>Inside the app</h2>
         <p>
-          This full-stack SaaS reference app includes code for accounts, team permissions,
-          private files, real-time notes and payments.
+          <a href='https://github.com/open-element/openelement-saas/blob/main/app/routes/notes.tsx'>Server rendering</a>
+          Render personal notes on each request.
         </p>
-        <a href='/demo/notes.html'>Try local notes</a>
+        <p>
+          <a href='https://github.com/open-element/openelement-saas/blob/main/app/islands/notes-live.tsx'>Interactive islands</a>
+          Connect live updates to the notes list.
+        </p>
+        <p>
+          <a href='https://github.com/open-element/openelement-saas/blob/main/app/routes/workspaces.tsx'>Server actions</a>
+          Handle forms to create or join a workspace.
+        </p>
       </section>
     </main>
   );
@@ -41,5 +51,5 @@ export function HomePage(props: { cloud: boolean }) {
 
 export default definePage(HomePage, {
   props: () => ({ cloud: Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY) }),
-  head: { title: 'openElement Workspace' },
+  head: { title: 'openElement Workspace · Full-stack SaaS example' },
 });

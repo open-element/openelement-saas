@@ -78,14 +78,14 @@ app-layout::part(footer) { color: var(--muted); margin-top: auto; border-top: 1p
   padding-block: clamp(3.8rem, 9vh, 8rem);
 }
 .intro h1 {
-  font-size: clamp(3.75rem, 6.7vw, 6rem);
+  font-size: clamp(3rem, 5.6vw, 4.7rem);
   line-height: 1;
   font-weight: 540;
   letter-spacing: -.04em;
   margin: 0;
 }
 .intro em { color: var(--accent); font: italic 400 1.17em/.84 Instrument, Georgia, serif; }
-.intro > p {
+.intro > p:not(.hint) {
   font-size: clamp(1rem, 1.45vw, 1.24rem);
   max-width: 36ch;
   color: var(--muted);
@@ -146,16 +146,16 @@ app-layout::part(footer) { color: var(--muted); margin-top: auto; border-top: 1p
 .reference {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 3rem;
+  grid-template-columns: auto repeat(3, 1fr);
+  gap: 2rem;
   margin-top: 4rem;
   padding-top: 2rem;
   border-top: 1px solid var(--line);
 }
 .reference h2 { margin: 0; font-size: 1.18rem; letter-spacing: -.03em; }
 .reference p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 64ch; }
-.reference a { color: inherit; text-underline-offset: .3em; }
+.reference a { display: block; color: var(--ink); font-weight: 550; text-underline-offset: .24em; margin-bottom: .5rem; }
+.reference a:hover { color: var(--accent); }
 .print {
   right: 6%; top: 23%; width: 41%;
   padding: 2.1% 2.1% 6%;
@@ -198,8 +198,8 @@ app-layout::part(footer) { color: var(--muted); margin-top: auto; border-top: 1p
 }
 @media (max-width: 860px) {
   .home { grid-template-columns: 1fr; gap: 2.6rem; padding-block: 3rem; text-align: center; }
-  .intro h1 { font-size: clamp(3rem, 12vw, 5.2rem); }
-  .intro > p { margin: 1.35rem auto 1.8rem; }
+  .intro h1 { font-size: clamp(2rem, 10.5vw, 4.7rem); }
+  .intro > p:not(.hint) { margin: 1.35rem auto 1.8rem; }
   .reference { grid-template-columns: 1fr; justify-items: center; margin: 0; gap: 1rem; }
   .actions { justify-content: center; }
   .folio { max-width: 26rem; text-align: left; }
