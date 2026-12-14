@@ -1,21 +1,25 @@
 # openElement Workspace
 
-[Visit Workspace](https://saas.openelement.org/) · [Try local notes](https://saas.openelement.org/demo/)
+[Visit Workspace](https://saas.openelement.org/) · [Try a client review](https://saas.openelement.org/demo/) · [Try local notes](https://saas.openelement.org/demo/notes.html)
 
-Keep project notes, meeting decisions and private files together. This standalone
-app uses openElement for the interface, Supabase for accounts and data, and
-Cloudflare Workers for background processing.
+A full-stack SaaS reference app built with openElement. The source includes
+Supabase accounts, team permissions, private file storage, real-time notes
+and Stripe payments. Cloudflare Workers handle background processing.
 
-## Try local notes
+## Try the browser demos
 
-Open `/demo/` on the running site. Edit a sample note or create your own,
-search by title or text, and delete notes you no longer need. The
-[editor](./public/demo/) runs entirely in the browser with JavaScript.
-It needs no account, database or API keys.
+In the [design studio sandbox](./public/demo/index.html), try both sides of
+a client review. Add an image or PDF, leave feedback, upload a revision,
+approve the final version and export the delivery checklist. Files and review
+history stay in IndexedDB in this browser. The sandbox sends no invitations
+and uploads nothing to the cloud.
 
-Changes stay in this browser’s local storage for this site. Clearing site data
-removes them. If saving fails, copy your notes before closing the tab. The demo
-doesn’t sync across devices, upload files or transfer notes to an account.
+The [notes editor](./public/demo/notes.html) lets you create, search and
+delete notes. It saves them in local storage.
+
+Both demos require JavaScript and run without accounts or API keys. Clearing
+site data removes your work. Neither demo syncs across devices or transfers
+data into the account-backed app.
 
 ## Run the app locally
 
@@ -28,7 +32,7 @@ pnpm run build
 OPEN_ELEMENT_HOST=localhost OPEN_ELEMENT_PORT=4173 pnpm run start
 ```
 
-Open `http://localhost:4173/demo/` to try the editor. Stop the server before
+Open `http://localhost:4173/demo/` to try the studio sandbox. Stop the server before
 starting the account-backed app on the same port.
 
 ## Connect Supabase
@@ -102,7 +106,7 @@ its no-store responses. Use the
 
 ## Migrations
 
-See [Run the app locally](#run-the-app-locally) for the emulator migration
+See [Connect Supabase](#connect-supabase) for the emulator migration
 commands. The hosted migration procedure, credential boundary, and rollback
 policy are in [the migration runbook](./docs/runbooks/supabase-migrations.md).
 
@@ -140,8 +144,8 @@ pnpm run build && node scripts/preview.ts
 npx wrangler dev --config wrangler.preview.jsonc
 ```
 
-This preview covers the landing page and local editor. Use the full app for
-accounts, uploads and payments.
+This preview covers the landing page and both browser demos. Use the full app for
+accounts, private cloud storage and payments.
 
 ## Workers deployment config
 

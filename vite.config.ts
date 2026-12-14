@@ -30,7 +30,7 @@ export default defineConfig({
       islandsDir: 'app/islands',
       head: {
         title: 'openElement Workspace',
-        description: 'Organize project notes and files in one workspace. Try a private sample in this browser.',
+        description: 'Review design files in your browser and explore a full-stack SaaS reference app built with openElement.',
         favicon: '/mark.svg',
         stylesheets: ['/workspace.css'],
       },

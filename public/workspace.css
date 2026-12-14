@@ -142,10 +142,20 @@ app-layout::part(footer) { color: var(--muted); margin-top: auto; border-top: 1p
 }
 .paper strong { display: block; font-size: 4.3cqw; letter-spacing: -.03em; }
 .paper span { font: italic 4cqw/1.5 Instrument, Georgia, serif; color: var(--accent); }
-.paper ul { list-style: none; padding: 0; margin: 2.1cqw 0; }
-.paper li { line-height: 6.8cqw; }
-.paper li::before { content: ''; display: inline-block; width: 1.9cqw; height: 1.9cqw; border: 1px solid #857f70; margin-right: 1.7cqw; }
-.paper li:first-child::before { background: #e4562c; border-color: #e4562c; }
+.paper p { line-height: 6.8cqw; margin: 2.1cqw 0; }
+.reference {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.reference h2 { margin: 0; font-size: 1.18rem; letter-spacing: -.03em; }
+.reference p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 64ch; }
+.reference a { color: inherit; text-underline-offset: .3em; }
 .print {
   right: 6%; top: 23%; width: 41%;
   padding: 2.1% 2.1% 6%;
@@ -190,6 +200,7 @@ app-layout::part(footer) { color: var(--muted); margin-top: auto; border-top: 1p
   .home { grid-template-columns: 1fr; gap: 2.6rem; padding-block: 3rem; text-align: center; }
   .intro h1 { font-size: clamp(3rem, 12vw, 5.2rem); }
   .intro > p { margin: 1.35rem auto 1.8rem; }
+  .reference { grid-template-columns: 1fr; justify-items: center; margin: 0; gap: 1rem; }
   .actions { justify-content: center; }
   .folio { max-width: 26rem; text-align: left; }
   app-layout::part(header), app-layout::part(footer) { padding-block: .8rem; font-size: .8rem; }

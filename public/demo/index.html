@@ -2,58 +2,83 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Local notes · openElement Workspace</title>
-    <link rel="stylesheet" href="./notes.css" />
-    <script defer src="./notes.js"></script>
+    <title>Delivery studio · openElement Workspace</title>
+    <link rel="stylesheet" href="./studio.css" />
+    <script defer src="./studio.js"></script>
   </head>
   <body>
     <header>
-      <a href="/" aria-label="openElement Workspace home">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <path
-            fill="currentColor"
-            fill-rule="evenodd"
-            d="M16 2A14 14 0 1 0 30 16Z M14 11A7 7 0 0 1 14 25A7 7 0 0 1 14 11Z"
-          />
-        </svg>
-        <strong>openElement</strong> Workspace
-      </a>
-      <a href="/">Back home</a>
+      <a href="/" class="brand"
+        ><img src="/mark.svg" width="28" height="28" alt="" /><b>openElement</b> Workspace</a
+      >
+      <a href="./notes.html">Notes</a>
+      <a href="/">Home</a>
     </header>
-    <noscript>Enable JavaScript to edit notes locally in this browser.</noscript>
+    <noscript>Enable JavaScript to use the local studio.</noscript>
+    <div class="notice">
+      <strong>Local demo</strong> You play both sides of the review. Files stay in this browser.
+      Nothing is sent to clients. <span role="status" id="saved"></span>
+    </div>
     <main hidden>
-      <aside aria-label="Notes">
+      <aside>
+        <label for="projects">Project</label>
+        <select id="projects"></select>
+        <button id="create">＋ New project</button>
         <div class="row">
-          <h1>Notes</h1>
-          <button id="add">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>New note
-          </button>
+          <h2>Deliverables</h2>
+          <button id="add" aria-label="Add deliverable">＋</button>
         </div>
-        <label>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10" cy="10" r="7" />
-            <path d="m15 15 6 6" />
-          </svg>
-          <input type="search" id="search" placeholder="Search notes" aria-label="Search notes" />
-        </label>
-        <nav aria-label="Choose a note"></nav>
-        <p id="empty" hidden></p>
+        <div id="items"></div>
+        <button id="export">Export manifest ↓</button>
       </aside>
-      <section aria-label="Note editor">
-        <div class="row toolbar">
-          <span role="status"></span>
-          <button id="remove">Delete</button>
+      <section>
+        <div class="row"><span id="client"></span><span id="status"></span></div>
+        <h1 id="title"></h1>
+        <div id="canvas"><img id="preview" alt="" /><span id="empty"></span></div>
+        <div class="row file"><span id="name"></span><a id="download">Download ↓</a></div>
+        <input
+          type="file"
+          hidden
+          id="upload"
+          accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"
+        />
+        <button class="primary" id="pick">Upload version ↑</button>
+        <small>PNG, JPG, WebP, GIF or PDF · 25 MB max</small>
+      </section>
+      <section id="review">
+        <label for="history">Version history</label>
+        <select id="history"></select>
+        <h2>Review</h2>
+        <div id="thread"></div>
+        <form id="comment">
+          <textarea
+            id="feedback"
+            aria-label="Feedback"
+            maxlength="4000"
+            placeholder="Add feedback on this version…"
+            required
+          ></textarea>
+          <button>Post feedback</button>
+        </form>
+        <div id="actions">
+          <button class="primary" id="send">Submit for review</button>
+          <button class="primary" id="approve">Approve</button>
+          <button id="revise">Request changes</button>
         </div>
-        <div class="page">
-          <input id="title" aria-label="Note title" placeholder="Untitled" maxlength="140" />
-          <textarea id="body" aria-label="Note text" placeholder="Start writing…"></textarea>
-        </div>
-        <footer class="row">
-          <span>Local only. No account or sync.</span><span id="count"></span>
-        </footer>
+        <p id="hint"></p>
       </section>
     </main>
+    <dialog aria-labelledby="heading">
+      <form id="new">
+        <h2 id="heading"></h2>
+        <label>Name<input id="label" required maxlength="90" pattern=".*\S.*" autofocus /></label>
+        <label id="customer">Client<input id="company" maxlength="90" pattern=".*\S.*" /></label>
+        <div class="row">
+          <button type="button" id="cancel">Cancel</button><button class="primary">Create</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>
