@@ -1,41 +1,36 @@
 # openElement Workspace
 
-[Visit Workspace](https://saas.openelement.org/) · [Open workspace](https://saas.openelement.org/demo/) · [Try local notes](https://saas.openelement.org/demo/notes.html)
+[Open the workspace](https://saas.openelement.org/demo/) · [Local notes](https://saas.openelement.org/demo/notes.html) · [中文](./README.zh.md)
 
-A full-stack SaaS reference app built with openElement. The source includes
-Supabase accounts, team permissions, private file storage, real-time notes
-and Stripe payments. Cloudflare Workers handle background processing.
+openElement Workspace is a full-stack SaaS reference app built with [openElement](https://openelement.org/).
+Try a cover review in the browser sandbox, then explore the server code for
+authentication, live notes, workspace permissions and private uploads.
 
-## Explore the framework
+[![Workspace overview with project previews, delivery progress and recent reviews](./docs/workspace.png)](https://saas.openelement.org/demo/)
 
-| Feature | Source | What to look for |
-| --- | --- | --- |
-| Server rendering (SSR) | [Notes route](./app/routes/notes.tsx) | A dynamic page loads the signed-in user’s notes for each request. |
-| Interactive islands | [Live notes](./app/islands/notes-live.tsx) | The island reuses server-rendered rows and manages the live connection as it mounts and unmounts. |
-| Server actions | [Workspaces route](./app/routes/workspaces.tsx) | HTML forms submit to named actions for creating and joining a workspace. |
+## Review a cover without an account
 
-## Open the local workspace
+1. In **Overview**, open **Field studies** and select **Dunes cover**. Read the sample client’s comment, post feedback and choose **Request changes**.
+2. Choose **Upload version** and select an image or PDF up to 25 MB. Submit it for review, then approve it. Switch versions to compare the feedback.
+3. In [Team](https://saas.openelement.org/demo/#team), add a designer and assign the cover. Open it again from [Files](https://saas.openelement.org/demo/#files).
+4. Choose **Export manifest** for a JSON record of versions, decisions and assignments. Download the artwork separately.
 
-Open the [studio workspace](https://saas.openelement.org/demo/) and start
-on **Overview**. Track project progress, assign team members and manage
-files for client delivery. Add an image or PDF, leave feedback, upload a
-revision, approve the final version and export the delivery checklist.
+**The public preview is local to your browser.** The [studio](./public/demo/) uses plain JavaScript and IndexedDB. You play both reviewer and designer. Roles are labels and no invitations are sent. [Notes](./public/demo/notes.js) uses local storage. Clearing site data removes your work.
 
-The workspace runs in your browser, separately from the full-stack app.
-Files and review history stay in IndexedDB. Assignments send no invitations.
-The demo has no cloud sync or checkout, and the backend has no review service.
+## Follow a request through openElement
 
-The [notes editor](./public/demo/notes.html) lets you create, search and
-delete notes. It saves them in local storage.
+The full-stack app has its own data model. Connecting Supabase enables accounts and workspaces. It does not sync the sandbox or provide a hosted design review service.
 
-Both demos require JavaScript and run without accounts or API keys. Clearing
-site data removes your work. Neither demo syncs across devices or transfers
-data into the account-backed app.
+| Start here | What to follow |
+| --- | --- |
+| [Notes page](./app/routes/notes.tsx) → [live island](./app/islands/notes-live.tsx) | The server authenticates each request and renders personal notes. The island subscribes to Supabase Realtime and reconciles incoming rows. |
+| [Workspaces](./app/routes/workspaces.tsx) → [invitation island](./app/islands/workspace-invitation.tsx) | HTML forms create and join workspaces through named actions. The island displays a single-use invitation code. |
+| [Workspace records](./app/routes/workspace-records.tsx) → [migrations](./supabase/migrations/) | Follow the workspace query to PostgreSQL row-level security policies. |
+| [Uploads](./app/routes/upload.tsx) → [Worker entry](./cloudflare-entry.ts) | Follow a private file from quota reservation to the scan queue and scheduled cleanup. |
 
-## Run the app locally
+## Run locally
 
-Use Node.js 24.2+ and pnpm 12.8.1. The lockfile pins the published
-openElement 1.0.0-alpha.19 packages.
+Use Node.js 24.2+ and pnpm 12.8.1 from the repository root. The app uses published openElement 1.0.0-alpha.19 packages. No credentials are needed for the sandbox.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -43,16 +38,11 @@ pnpm run build
 OPEN_ELEMENT_HOST=localhost OPEN_ELEMENT_PORT=4173 pnpm run start
 ```
 
-Open `http://localhost:4173/demo/` to open the workspace overview. Stop the server before
-starting the account-backed app on the same port.
+Open [the local workspace](http://localhost:4173/demo/). Stop the server before reusing port 4173.
 
-## Connect Supabase
+### Sign in with local Supabase
 
-Sign in to access personal notes with Realtime updates, create a workspace or
-join one by invitation. PostgreSQL row-level security limits access to records.
-Joining a workspace does not make your personal notes public.
-
-Install the Supabase CLI and start Docker. From the repository root, run
+Start Docker and install the Supabase CLI. Run the following from the app root.
 
 ```sh
 supabase start
@@ -60,129 +50,86 @@ supabase migration up
 supabase status
 ```
 
-Create `.env` with the local Project URL and Publishable key from
-`supabase status`. Older CLI versions label the public key `anon key`.
-`SUPABASE_URL` and `SUPABASE_ANON_KEY` are enough for sign-in, Notes, and
-Workspaces. See [`.env.example`](.env.example) for the other integrations.
+Create a local `.env` with the project URL and publishable key from `supabase status`. Older CLI versions call this the anon key. These two settings enable sign-in, personal notes and workspaces.
 
-The home page shows sign-in and account creation when both `SUPABASE_URL`
-and `SUPABASE_ANON_KEY` are present **at build time**. Otherwise it links to
-the local demo. Export both values in your shell before rebuilding, and keep
-the same values in `.env` for the server.
+```dotenv
+SUPABASE_URL=<project URL>
+SUPABASE_ANON_KEY=<publishable key>
+```
+
+The [home page](./app/routes/index.tsx) shows sign-in links when both settings are present at build time. Load them for the build and the server.
+
+```sh
+node --env-file=.env --run build
+OPEN_ELEMENT_HOST=localhost OPEN_ELEMENT_PORT=4173 pnpm run start:local
+```
+
+Open [Sign in](http://localhost:4173/login) and choose **Create account**. Keep `localhost` for the Auth callback. If prompted, open Mailpit from `supabase status` and confirm in the same browser.
+
+Create a workspace under **Workspaces**. Generate an invitation code with JavaScript enabled, then redeem it in another browser profile with a second account. Check that the member can access workspace records while personal notes stay private.
+
+## Verify changes
+
+Run the type check, migration manifest check and unit tests first.
+
+```sh
+pnpm run saas:verify
+```
+
+Browser tests use local fixtures and the built app. Run the PostgreSQL checks with `initdb`, `pg_ctl` and `psql` on your PATH. They create disposable clusters.
 
 ```sh
 pnpm run build
-OPEN_ELEMENT_HOST=localhost OPEN_ELEMENT_PORT=4173 \
-  pnpm run start:local
-```
-
-`start:local` loads `.env` and serves the built app. Open
-`http://localhost:4173/login` and choose **Create account**. The default local
-configuration takes you directly to Notes. If the app asks you to check your
-email, open the local Mailpit inbox listed by `supabase status` and follow the
-confirmation link in the same browser. Keep the app URL on `localhost` for
-its configured Auth callback. Open **Workspaces** from Notes after signing in.
-
-A workspace admin can generate a code in **Workspace invitations** and share
-it with the intended recipient. Generation requires JavaScript because the
-issuing response delivers the code once. The recipient pastes the code into
-**Join a workspace** while signed in.
-
-## Verify the app
-
-Install Chromium with `pnpm exec playwright install chromium` before running
-the browser checks. For a Node server bundle, run `pnpm run nitro:build` after
-`pnpm run build`.
-
-```sh
-pnpm run saas:verify   # local typecheck, migration-manifest integrity gate and stubbed unit tests
-pnpm run saas:workers  # local application and Workers builds + boundary check
-pnpm run test:workspace-rls
-pnpm run test:attachment-storage
+pnpm exec playwright install chromium
 pnpm run test:workspace-onboarding:browser
 pnpm run test:notes-live:browser
+
+pnpm run test:workspace-rls
+pnpm run test:attachment-storage
 ```
 
-Run these tasks from the app root after installation. The RLS proof
-requires `initdb`, `pg_ctl`, and `psql` on PATH and verifies the workspace
-migrations, including concurrent invitation redemption, in a disposable
-Postgres cluster. The attachment Storage proof applies the full migration
-chain in a disposable PostgreSQL catalog and verifies broker privileges,
-reconciliation and rescanning of inherited attachments. Build the SaaS app
-before running the Chromium proof. The proof starts its own loopback Auth
-and Data API fixture and can run without Supabase CLI or Docker. It exercises
-creation and joining with JavaScript disabled and checks code issuance and
-its no-store responses. Use the
-[staging checklist](STAGING-CHECKLIST.md) to record hosted provider evidence.
+## Deployment
 
-## Migrations
+Use the [staging checklist](./STAGING-CHECKLIST.md) to verify hosted Auth, email, access policies, real-time updates, scan results and Worker bindings. Local fixtures cannot verify live providers.
 
-See [Connect Supabase](#connect-supabase) for the emulator migration
-commands. The hosted migration procedure, credential boundary, and rollback
-policy are in [the migration runbook](./docs/runbooks/supabase-migrations.md).
+<details>
+<summary>Static preview and Node server</summary>
 
-## Files and payments
-
-Private uploads require a server-side service role key. The app reserves quota
-before writing an object. Only the owner can download a file after a clean
-scan. Scheduled cleanup reconciles interrupted uploads and deletes.
-
-Stripe Checkout uses a server-managed price. Verified webhook events determine
-payment status. A redirect from Checkout alone cannot mark an order paid.
-See the [payment runbook](./docs/runbooks/payment-events.md) for delivery,
-dead-letter queues and replay.
-
-Use [`.env.example`](./.env.example) for the application settings. Keep the
-service role key, Stripe secrets and scanner credentials in server-side
-bindings. Never prefix them with `VITE_`. The public Supabase key appears on
-the Notes page for Realtime subscriptions.
-
-For attachment scanning, deploy the scanner Worker with a configured
-provider. Without one, files remain unavailable. The MetaDefender Core
-adapter reads `METADEFENDER_CORE_URL` and `METADEFENDER_API_KEY`.
-
-For social sign-in, configure the provider in Supabase and set
-`SUPABASE_OAUTH_GOOGLE_ENABLED` or `SUPABASE_OAUTH_GITHUB_ENABLED` to
-`true`. Both options default to off.
-
-## Static preview
-
-Build without Supabase credentials, then prepare the static site and serve
-it locally with Wrangler.
+For the public preview, build without Supabase settings. The [preview script](./scripts/preview.ts) copies the landing page and browser demos into `dist-preview`.
+Run the [Chromium check](./scripts/workspace-preview.ts) against those files before serving them with Wrangler.
 
 ```sh
 pnpm run build && node scripts/preview.ts
+pnpm exec playwright install chromium
+node scripts/workspace-preview.ts
 npx wrangler dev --config wrangler.preview.jsonc
 ```
 
-This preview covers the landing page and both browser demos. Use the full app for
-accounts, private cloud storage and payments.
+For the full Node server bundle, run `pnpm run build` followed by `pnpm run nitro:build`. Queue consumers and scheduled jobs use Workers.
 
-## Workers deployment config
+</details>
 
-Set `APP_ORIGIN` to your public HTTPS origin before building for Workers.
-Without it, the CORS allowlist only includes the local development server.
+<details>
+<summary>Supabase, private attachments and Stripe</summary>
 
-[`wrangler.jsonc`](wrangler.jsonc) stays provider-safe: it carries no Queue,
-Cron or service binding, so a base deployment never depends on async resources
-that have not been provisioned. The deployment binding list is generated from
-that one base plus the scanner Worker's own config
-([`scanner-wrangler.jsonc`](scanner-wrangler.jsonc), the service-binding
-target) and from the queue names the application code exports in
-[`lib/cloudflare-queues.ts`](lib/cloudflare-queues.ts):
+- Follow the [migration runbook](./docs/runbooks/supabase-migrations.md) and [environment template](./.env.example). Configure OAuth in Supabase and enable the corresponding Google or GitHub flag only if needed.
+- Keep service role, Stripe and scanner secrets in server bindings. Never prefix these secrets with `VITE_`.
+- Private uploads require `SUPABASE_SERVICE_ROLE_KEY`. Only the owner can download a file after a clean scan. Configure the scanner Worker with a provider or downloads remain blocked. The MetaDefender adapter uses `METADEFENDER_CORE_URL` and `METADEFENDER_API_KEY`.
+- [Checkout](./app/routes/checkout.tsx) uses a server-managed price. Verified webhook events determine payment status. See the [payment runbook](./docs/runbooks/payment-events.md) for delivery failures and replay.
+
+</details>
+
+<details>
+<summary>Cloudflare Workers, queues and scheduled jobs</summary>
+
+Set `APP_ORIGIN` to your HTTPS origin before building. Provision the scanner Worker using [its configuration](./scanner-wrangler.jsonc). Generate the queue, service and Cron bindings from the [base config](./wrangler.jsonc) and [queue names](./lib/cloudflare-queues.ts).
 
 ```sh
+pnpm run saas:workers
 pnpm run render:workers-config
 ```
 
-The task writes the bounded Queue/DLQ/Cron overlay to
-`.wrangler-async.generated.json`. That path is Git-ignored: it is
-deployment input, never a tracked second configuration. The task prints the
-provider queues the overlay references, and the guard test binds the list below
-to the render task's provisioning list as an unordered set (adding, renaming or
-dropping a queue here without the generator fails the test). From the app root,
-create the queues and deploy the overlay after `pnpm run nitro:build-workers`
-emits the entry it imports.
+Create missing queues in the target account. Review `.wrangler-async.generated.json` and configure secrets before deploying. Regenerate this file when bindings change.
 
 ```sh
 npx wrangler queues create openelement-attachment-scan
@@ -194,13 +141,4 @@ npx wrangler queues create openelement-payment-events-persistence-failures
 npx wrangler deploy --config .wrangler-async.generated.json
 ```
 
-The render task and its guard test fail closed when either tracked config
-grows its own Queue/Cron/service binding: the generated overlay is the single
-async provisioning surface.
-
-## Before production
-
-Use the [staging checklist](./STAGING-CHECKLIST.md) to verify hosted Auth,
-email confirmation, access controls, Realtime, Worker bindings, rate limits
-and a real scan engine on your deployment. Local tests use fixtures and
-disposable databases. Hosted verification remains open.
+</details>
