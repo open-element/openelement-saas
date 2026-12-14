@@ -32,6 +32,7 @@ export function WorkspaceRecordsPage(props: {
 }) {
   return (
     <main>
+      <link rel='stylesheet' href='/account.css' />
       <h1>Workspace records</h1>
       <p id='error'>{props.errorText}</p>
       <form method='get' action='/workspace-records' hidden={props.noNextPage}>
@@ -57,6 +58,6 @@ export const loader = createWorkspaceRecordsLoader();
 
 export default definePage(WorkspaceRecordsPage, {
   renderIntent: { mode: 'dynamic' },
-  head: { title: 'Workspace records — qualification fixture' },
+  head: { title: 'Workspace records — openElement Workspace' },
   props: workspaceRecordsPageProps,
 });

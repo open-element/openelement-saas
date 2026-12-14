@@ -86,6 +86,6 @@ export function LoginPage(props: {
 
 export default definePage(LoginPage, {
   renderIntent: { mode: 'dynamic' },
-  head: { title: 'Sign in — reference starter' },
+  head: { title: 'Sign in — openElement Workspace' },
   props: loginPageProps,
 });

@@ -1,0 +1,107 @@
+main:not(.home) {
+  width: min(44rem, calc(100% - 2rem));
+  margin: clamp(2.5rem, 8vw, 6rem) auto;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+
+  & *, & *::before, & *::after { box-sizing: border-box; }
+  & [hidden], & :is(p, ul):empty { display: none; }
+  &:has(input:is([type="password"],[type="email"])) { max-width: 27rem; }
+
+  & h1, & h2 {
+    line-height: 1.13;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  & h1 {
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    margin: 0 0 1.75rem;
+  }
+  & h2 {
+    margin: 2.25rem 0 .875rem;
+    font-size: 1.35rem;
+  }
+  & p { margin: .875rem 0; }
+  & a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: .22em;
+  }
+  & a:hover { text-decoration-thickness: 2px; }
+  & :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  & form:not([hidden]) {
+    display: grid;
+    justify-items: start;
+    gap: 1.125rem;
+    margin-block: 1rem;
+  }
+  & form:has(label) {
+    padding: clamp(1rem, 4vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: #fffefa;
+  }
+  & form p, & label {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  & label {
+    display: grid;
+    gap: .4rem;
+    font-size: .925rem;
+    font-weight: 600;
+  }
+  & input:not([type="hidden"]), & textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.875rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 34%, var(--paper));
+    border-radius: .5rem;
+    padding: .7rem .875rem;
+    color: inherit;
+    background: var(--paper);
+    font-weight: 400;
+    line-height: 1.5;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+  & textarea { min-height: 8rem; resize: vertical; }
+  & button {
+    min-height: 2.75rem;
+    padding: .65rem 1.15rem;
+    border: 1px solid var(--ink);
+    border-radius: .55rem;
+    background: var(--ink);
+    color: var(--paper);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  & button:hover { box-shadow: inset 0 -3px var(--accent); }
+  & button:disabled { opacity: .6; cursor: default; }
+  & form:not(:has(label)) button {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  & :is(#who, #oauth-not-configured) { color: var(--muted); font-size: .9375rem; }
+  & :is(#error, #action-error, [role="alert"], #invalid) { color: #a12c10; }
+  & :is(#message, #checkout-result) {
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: 1rem;
+  }
+  & ul { margin-block: 1rem; padding: 0; list-style: none; }
+  & li { padding-block: 1rem; border-block-end: 1px solid var(--line); }
+  & li:first-child { border-block-start: 1px solid var(--line); }
+  @media (max-width: 32rem) {
+    & button { width: 100%; }
+    & form { grid-template-columns: minmax(0, 1fr); }
+  }
+}

@@ -31,6 +31,7 @@ export function AdminPage(props: {
 }) {
   return (
     <main>
+      <link rel='stylesheet' href='/account.css' />
       <h1>Admin</h1>
       <p>{props.whoText}</p>
       <p id='error'>{props.errorText}</p>
@@ -76,6 +77,6 @@ export const actions = {
 
 export default definePage(AdminPage, {
   renderIntent: { mode: 'dynamic' },
-  head: { title: 'Admin' },
+  head: { title: 'Admin — openElement Workspace' },
   props: adminPageProps,
 });

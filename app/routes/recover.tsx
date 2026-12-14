@@ -15,6 +15,7 @@ export const openElement = defineIslandConfig({
 export function RecoverPage(props: { errorText: string; sent: number }) {
   return (
     <main>
+      <link rel='stylesheet' href='/account.css' />
       <h1>Recover password</h1>
       <p id='error'>{props.errorText}</p>
       {props.sent > 0 ? (
@@ -37,6 +38,6 @@ export const action = createRecoverAction();
 
 export default definePage(RecoverPage, {
   renderIntent: { mode: 'dynamic' },
-  head: { title: 'Recover password' },
+  head: { title: 'Recover password — openElement Workspace' },
   props: recoverPageProps,
 });

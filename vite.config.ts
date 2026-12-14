@@ -29,7 +29,10 @@ export default defineConfig({
       routesDir: 'app/routes',
       islandsDir: 'app/islands',
       head: {
-        title: 'OpenElement SaaS',
+        title: 'openElement Workspace',
+        description: 'Organize project notes and files in one workspace. Try a private sample in this browser.',
+        favicon: '/mark.svg',
+        stylesheets: ['/workspace.css'],
       },
       build: {
         // Realtime's Phoenix/WebSocket protocol plus the bounded REST

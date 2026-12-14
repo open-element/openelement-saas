@@ -54,6 +54,7 @@ export function NotesPage(props: {
 }) {
   return (
     <main>
+      <link rel='stylesheet' href='/account.css' />
       <h1>Notes</h1>
       <p id='who'>{props.whoText}</p>
       <p id='error'>{props.errorText}</p>
@@ -107,6 +108,6 @@ export function NotesPage(props: {
 
 export default definePage(NotesPage, {
   renderIntent: { mode: 'dynamic' },
-  head: { title: 'Notes — reference starter' },
+  head: { title: 'Notes — openElement Workspace' },
   props: notesPageProps,
 });

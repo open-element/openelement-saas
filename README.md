@@ -1,96 +1,48 @@
-# OpenElement SaaS (Supabase × Cloudflare)
+# openElement Workspace
 
-A standalone OpenElement application with Supabase Auth, PostgreSQL row-level
-security, Realtime notes, workspace onboarding and Cloudflare Workers delivery.
-Framework integration uses public package entry points. To start a new project,
-use `@openelement/create`.
+[Visit Workspace](https://saas.openelement.org/) · [Try local notes](https://saas.openelement.org/demo/)
 
-## Status
+Keep project notes, meeting decisions and private files together. This standalone
+app uses openElement for the interface, Supabase for accounts and data, and
+Cloudflare Workers for background processing.
 
-Local tests cover the following features. Hosted verification remains pending. See
-[Qualification status](#qualification-status).
+## Try local notes
 
-- [x] application shell + request-time routes (login, signup, Magic Link,
-      PKCE callback, recovery/reset, notes, upload, admin)
-- [x] real sign-in/sign-out via @supabase/ssr cookies on the
-      response-header channel (`lib/supabase-server.ts`)
-- [x] /notes loader: getUser + RLS-scoped query; anonymous renders the denied
-      branch over a hard database-level RLS floor
-- [x] /workspaces: signed-in users create a workspace and become its admin in
-      one transaction. Admins generate single-use invitation codes that expire
-      after 24 hours. Redeeming a code grants member access to that workspace.
-      PostgreSQL stores the SHA-256 digest of each code.
-- [x] explicit `middleware.corsOrigin` allowlist (local origins by default)
-- [x] /upload: no-JS upload, list, download and delete for private attachments.
-      The server reserves quota before writing an object. Downloads require a
-      signed-in owner and a clean scan and stream through the application
-      with no-store. Direct user Storage operations are denied. Failed uploads
-      and interrupted deletes leave a reservation for scheduled cleanup.
-- [x] application-owned Cloudflare module entry composes Nitro `fetch` with
-      Queue scan and Cron reconciliation handlers; unscanned objects stay
-      hidden, duplicate verdicts are idempotent, and lifecycle events are audited
-- [x] the deployment binding list has one source: the provider-safe
-      `wrangler.jsonc` and the scanner Worker config render a bounded
-      Queue/DLQ/Cron overlay (see
-      [Workers deployment config](#workers-deployment-config)); DLQ rows
-      persist before ack and admin replay is durable; no duplicate provider
-      config is maintained
-- [x] notes-live island: Supabase Realtime INSERT subscription in the browser,
-      RLS-scoped via the user's short-lived access token + a hard `user_id`
-      filter, with bounded/deduplicated state and a periodic RLS Data API
-      reconciliation fallback; the one-shot SSR token is removed after
-      `setAuth`, retained only in element-private memory for reconnect, wiped
-      on disconnect, and never persisted as a browser session
-- [x] admin authorization reads issuer-controlled `app_metadata.role` only;
-      matching RLS and immutable append-only audit migration included
-- [x] Stripe webhook ingress preserves and verifies the raw body before JSON
-      parsing, enforces timestamp tolerance, durably deduplicates provider event
-      ids, and applies only monotonic order-state transitions
-- [x] one-time Checkout uses Dashboard-managed dynamic payment methods, a
-      server-owned catalog, retry-stable attempt ids and Stripe idempotency
-      keys; Session and PaymentIntent metadata carry the order id, paid events
-      must reconcile amount/currency, and the success URL never grants payment
-      state
-- [x] verified Stripe events persist a minimal envelope before Queue handoff;
-      the Queue consumer owns state transitions, exhausted delivery becomes a
-      durable admin-visible DLQ row, and Cron safely re-enqueues received events
-      and requested replays
+Open `/demo/` on the running site. Edit a sample note or create your own,
+search by title or text, and delete notes you no longer need. The
+[editor](./public/demo/) runs entirely in the browser with JavaScript.
+It needs no account, database or API keys.
 
-## Prerequisites
-
-- Node.js 24.2+ and pnpm (local development),
-- Supabase CLI + Docker (local emulator; migrations), or a hosted project,
-- Cloudflare account for deployment (wrangler; see
-  [`docs/runbooks/payment-events.md`](./docs/runbooks/payment-events.md)
-  for the server-side secret boundary),
-- An operator-selected malware scanner for production attachment scanning.
-  MetaDefender Core is a reference adapter; the scanner fails closed when no
-  provider is configured.
+Changes stay in this browser’s local storage for this site. Clearing site data
+removes them. If saving fails, copy your notes before closing the tab. The demo
+doesn’t sync across devices, upload files or transfer notes to an account.
 
 ## Run the app locally
 
 Use Node.js 24.2+ and pnpm 12.8.1. The lockfile pins the published
-[openElement Alpha19 packages](https://github.com/open-element/openelement/releases/tag/alpha.19).
+openElement 1.0.0-alpha.19 packages.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm run saas:verify
 pnpm run build
+OPEN_ELEMENT_HOST=localhost OPEN_ELEMENT_PORT=4173 pnpm run start
 ```
 
-The unit tests use local substitutes. Run `pnpm exec playwright install chromium`
-before the browser checks. Run `pnpm run nitro:build` after the app build for
-Node output, or `pnpm run saas:workers` for the Workers build and integrity checks.
+Open `http://localhost:4173/demo/` to try the editor. Stop the server before
+starting the account-backed app on the same port.
 
-With Docker running, start the local Supabase stack
-and apply pending migrations.
+## Connect Supabase
+
+Sign in to access personal notes with Realtime updates, create a workspace or
+join one by invitation. PostgreSQL row-level security limits access to records.
+Joining a workspace does not make your personal notes public.
+
+Install the Supabase CLI and start Docker. From the repository root, run
 
 ```sh
-(
-  supabase start
-  supabase migration up
-  supabase status
-)
+supabase start
+supabase migration up
+supabase status
 ```
 
 Create `.env` with the local Project URL and Publishable key from
@@ -98,7 +50,10 @@ Create `.env` with the local Project URL and Publishable key from
 `SUPABASE_URL` and `SUPABASE_ANON_KEY` are enough for sign-in, Notes, and
 Workspaces. See [`.env.example`](.env.example) for the other integrations.
 
-From the repository root, build the app and start it on loopback.
+The home page shows sign-in and account creation when both `SUPABASE_URL`
+and `SUPABASE_ANON_KEY` are present **at build time**. Otherwise it links to
+the local demo. Export both values in your shell before rebuilding, and keep
+the same values in `.env` for the server.
 
 ```sh
 pnpm run build
@@ -118,7 +73,11 @@ it with the intended recipient. Generation requires JavaScript because the
 issuing response delivers the code once. The recipient pastes the code into
 **Join a workspace** while signed in.
 
-## Tasks
+## Verify the app
+
+Install Chromium with `pnpm exec playwright install chromium` before running
+the browser checks. For a Node server bundle, run `pnpm run nitro:build` after
+`pnpm run build`.
 
 ```sh
 pnpm run saas:verify   # local typecheck, migration-manifest integrity gate and stubbed unit tests
@@ -146,49 +105,43 @@ its no-store responses. Use the
 See [Run the app locally](#run-the-app-locally) for the emulator migration
 commands. The hosted migration procedure, credential boundary, and rollback
 policy are in [the migration runbook](./docs/runbooks/supabase-migrations.md).
-Hosted migration and deployment qualification are pending.
 
-Payment delivery, DLQ recovery, and replay operations are documented in
-[`docs/runbooks/payment-events.md`](./docs/runbooks/payment-events.md).
+## Files and payments
 
-Required worker env (server-side only, never in the client bundle):
+Private uploads require a server-side service role key. The app reserves quota
+before writing an object. Only the owner can download a file after a clean
+scan. Scheduled cleanup reconciles interrupted uploads and deletes.
 
-```
-SUPABASE_URL
-SUPABASE_ANON_KEY
-SUPABASE_SERVICE_ROLE_KEY
-STRIPE_WEBHOOK_SECRET
-STRIPE_LIVEMODE
-STRIPE_SECRET_KEY
-STRIPE_PRICE_ID
-STRIPE_CHECKOUT_HOST
-APP_ORIGIN
-```
+Stripe Checkout uses a server-managed price. Verified webhook events determine
+payment status. A redirect from Checkout alone cannot mark an order paid.
+See the [payment runbook](./docs/runbooks/payment-events.md) for delivery,
+dead-letter queues and replay.
 
-The scanner Worker uses a provider-neutral contract. When no
-provider is configured, uploads stay `pending_scan` and remain undownloadable
-by everyone. The maintained MetaDefender reference adapter uses:
+Use [`.env.example`](./.env.example) for the application settings. Keep the
+service role key, Stripe secrets and scanner credentials in server-side
+bindings. Never prefix them with `VITE_`. The public Supabase key appears on
+the Notes page for Realtime subscriptions.
 
-```
-METADEFENDER_CORE_URL
-METADEFENDER_API_KEY
-```
+For attachment scanning, deploy the scanner Worker with a configured
+provider. Without one, files remain unavailable. The MetaDefender Core
+adapter reads `METADEFENDER_CORE_URL` and `METADEFENDER_API_KEY`.
 
-Optional OAuth provider switches (default off; a provider renders on `/login`
-only when its flag is exactly `true` and the provider is configured in the
-Supabase dashboard — otherwise the page shows
-"OAuth providers: not configured" and the `oauth` action fails closed):
+For social sign-in, configure the provider in Supabase and set
+`SUPABASE_OAUTH_GOOGLE_ENABLED` or `SUPABASE_OAUTH_GITHUB_ENABLED` to
+`true`. Both options default to off.
 
-```
-SUPABASE_OAUTH_GOOGLE_ENABLED
-SUPABASE_OAUTH_GITHUB_ENABLED
+## Static preview
+
+Build without Supabase credentials, then prepare the static site and serve
+it locally with Wrangler.
+
+```sh
+pnpm run build && node scripts/preview.ts
+npx wrangler dev --config wrangler.preview.jsonc
 ```
 
-The anon key is additionally rendered into the /notes page as a data attribute
-for the realtime island — it is a public key by design; row visibility stays
-enforced by RLS and the island's `user_id` filter. The service-role and Stripe
-webhook secrets are server-only Worker bindings used by lifecycle/webhook
-handlers and must never be rendered or prefixed with `VITE_`.
+This preview covers the landing page and local editor. Use the full app for
+accounts, uploads and payments.
 
 ## Workers deployment config
 
@@ -230,28 +183,9 @@ The render task and its guard test fail closed when either tracked config
 grows its own Queue/Cron/service binding: the generated overlay is the single
 async provisioning surface.
 
-## Qualification status
+## Before production
 
-External qualification is pending. The following claims are **not** proven by
-this candidate and must be re-established by an operator against a hosted
-project and a deployed Worker:
-
-- **Hosted Auth/session/Notes matrix (Tier 2): external pending.** Requires a
-  hosted Supabase project, real password/OAuth/RLS/Realtime journeys, and a
-  recorded result on the exact candidate. The local emulator and stubbed unit
-  suites do not substitute.
-- **Deployed Workers journey and Cloudflare rate limiting (Tier 3): external
-  pending.** Requires a Cloudflare account, deployed Queues/DLQ/Cron bindings,
-  and the production rate-limit rule. No "deployed green" claim is made here.
-- **Production SMTP domain authentication and signup email-confirmation
-  E2E: external pending.** Requires a verified sender domain in the hosted
-  project. Known operational caveat: a fresh sender domain has zero
-  reputation, so the first mail can land in spam on some providers;
-  reputation ramps with volume, not a code defect.
-- **Real scan-engine qualification: external pending**. The
-  provider-neutral fail-closed state machine is implemented and unit-tested
-  without commercial credentials or paid container infrastructure.
-
-For the operator's detailed two-workspace and hosted-provider acceptance matrix,
-see [the staging checklist](STAGING-CHECKLIST.md). This is a procedure, not a
-record of completed hosted qualification.
+Use the [staging checklist](./STAGING-CHECKLIST.md) to verify hosted Auth,
+email confirmation, access controls, Realtime, Worker bindings, rate limits
+and a real scan engine on your deployment. Local tests use fixtures and
+disposable databases. Hosted verification remains open.

@@ -14,6 +14,7 @@ export const openElement = defineIslandConfig({
 export function ResetPasswordPage(props: { errorText: string }) {
   return (
     <main>
+      <link rel='stylesheet' href='/account.css' />
       <h1>Reset password</h1>
       <p id='error'>{props.errorText}</p>
       <form method='post'>
@@ -37,6 +38,6 @@ export const action = resetPasswordAction;
 
 export default definePage(ResetPasswordPage, {
   renderIntent: { mode: 'dynamic' },
-  head: { title: 'Reset password' },
+  head: { title: 'Reset password — openElement Workspace' },
   props: resetPasswordPageProps,
 });

@@ -20,6 +20,7 @@ export const openElement = defineIslandConfig({
 export function MagicLinkPage(props: { errorText: string; email: string; sent: number }) {
   return (
     <main>
+      <link rel='stylesheet' href='/account.css' />
       <h1>Magic Link</h1>
       <p id='error'>{props.errorText}</p>
       <form method='post'>
@@ -46,6 +47,6 @@ export const action = createMagicLinkAction();
 
 export default definePage(MagicLinkPage, {
   renderIntent: { mode: 'dynamic' },
-  head: { title: 'Magic Link' },
+  head: { title: 'Magic Link — openElement Workspace' },
   props: magicLinkPageProps,
 });

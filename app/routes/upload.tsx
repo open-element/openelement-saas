@@ -34,6 +34,7 @@ export function UploadPage(props: {
 }) {
   return (
     <main>
+      <link rel='stylesheet' href='/account.css' />
       <h1>Upload</h1>
       <p id='who'>{props.whoText}</p>
       <p id='error'>{props.errorText}</p>
@@ -72,6 +73,6 @@ export const actions = { upload: createUploadAction(), delete: createDeleteActio
 
 export default definePage(UploadPage, {
   renderIntent: { mode: 'dynamic' },
-  head: { title: 'Upload — reference starter' },
+  head: { title: 'Upload — openElement Workspace' },
   props: uploadPageProps,
 });

@@ -16,6 +16,7 @@ export const openElement = defineIslandConfig({
 export function SignupPage(props: { errorText: string; email: string; sent: number }) {
   return (
     <main>
+      <link rel='stylesheet' href='/account.css' />
       <h1>Sign up</h1>
       <p id='error'>{props.errorText}</p>
       <form method='post'>
@@ -58,6 +59,6 @@ export const action = createSignupAction();
 
 export default definePage(SignupPage, {
   renderIntent: { mode: 'dynamic' },
-  head: { title: 'Sign up' },
+  head: { title: 'Sign up — openElement Workspace' },
   props: signupPageProps,
 });

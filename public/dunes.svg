@@ -1,0 +1,11 @@
+<svg viewBox="0 0 280 225" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#ddd8c5" d="M0 0h280v225H0z"/>
+  <circle cx="191" cy="63" r="36" fill="#ed5428"/>
+  <path fill="#a7a996" d="M0 120Q68 93 133 106T280 89V225H0"/>
+  <path fill="#727b69" d="M0 130Q140 94 280 156V225H0"/>
+  <path fill="#e8b887" d="M0 181Q154 100 280 122V225H0"/>
+  <path fill="#b5633e" d="M0 116Q82 114 155 164T280 194V225H0"/>
+  <path fill="#323835" d="M0 206Q102 193 167 168T280 153V225H0"/>
+  <filter id="sand"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+  <path filter="url(#sand)" opacity=".32" d="M0 0h280v225H0z"/>
+</svg>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Local notes · openElement Workspace</title>
+    <link rel="stylesheet" href="./notes.css" />
+    <script defer src="./notes.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" aria-label="openElement Workspace home">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M16 2A14 14 0 1 0 30 16Z M14 11A7 7 0 0 1 14 25A7 7 0 0 1 14 11Z"
+          />
+        </svg>
+        <strong>openElement</strong> Workspace
+      </a>
+      <a href="/">Back home</a>
+    </header>
+    <noscript>Enable JavaScript to edit notes locally in this browser.</noscript>
+    <main hidden>
+      <aside aria-label="Notes">
+        <div class="row">
+          <h1>Notes</h1>
+          <button id="add">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>New note
+          </button>
+        </div>
+        <label>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <input type="search" id="search" placeholder="Search notes" aria-label="Search notes" />
+        </label>
+        <nav aria-label="Choose a note"></nav>
+        <p id="empty" hidden></p>
+      </aside>
+      <section aria-label="Note editor">
+        <div class="row toolbar">
+          <span role="status"></span>
+          <button id="remove">Delete</button>
+        </div>
+        <div class="page">
+          <input id="title" aria-label="Note title" placeholder="Untitled" maxlength="140" />
+          <textarea id="body" aria-label="Note text" placeholder="Start writing…"></textarea>
+        </div>
+        <footer class="row">
+          <span>Local only. No account or sync.</span><span id="count"></span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

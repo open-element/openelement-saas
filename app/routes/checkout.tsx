@@ -28,6 +28,7 @@ export function CheckoutPage(props: {
 }) {
   return (
     <main>
+      <link rel='stylesheet' href='/account.css' />
       <h1>One-time Checkout</h1>
       <p>Starter support — USD 5.00, one-time payment.</p>
       <form method='post' action='/checkout?/checkout'>
@@ -60,6 +61,6 @@ export const actions = { checkout: createCheckoutAction() };
 
 export default definePage(CheckoutPage, {
   renderIntent: { mode: 'dynamic' },
-  head: { title: 'Checkout — reference starter' },
+  head: { title: 'Checkout — openElement Workspace' },
   props: checkoutPageProps,
 });

@@ -69,6 +69,6 @@ export function WorkspacesPage(props: {
 
 export default definePage(WorkspacesPage, {
   renderIntent: { mode: 'dynamic' },
-  head: { title: 'Workspaces — reference starter' },
+  head: { title: 'Workspaces — openElement Workspace' },
   props: workspacesPageProps,
 });
