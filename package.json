@@ -1,0 +1,45 @@
+{
+  "name": "openelement-saas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "oe build",
+    "nitro:build": "oe publish --check && nitro build --preset node-server",
+    "start": "oe start",
+    "start:local": "node --env-file=.env scripts/start.ts",
+    "check": "tsc --noEmit -p tsconfig.json && node tools/repo/check-migration-manifest.ts",
+    "check:migrations": "node tools/repo/check-migration-manifest.ts",
+    "render:workers-config": "node tools/repo/render-cloudflare-async-config.ts",
+    "test": "vitest run",
+    "test:notes-live:browser": "node scripts/notes-live-browser.ts",
+    "nitro:build-workers": "oe publish --check && SAAS_OUTPUT=workers nitro build --preset cloudflare_module",
+    "test:workspace-onboarding:browser": "node scripts/workspace-onboarding-browser.ts",
+    "test:attachment-storage": "sh scripts/attachment-storage-proof.sh",
+    "test:workspace-rls": "sh scripts/workspace-rls-proof.sh",
+    "dev": "oe dev",
+    "workers:check": "oe publish --check && node tools/repo/check-workers-boundary.ts",
+    "saas:workers": "pnpm run build && pnpm run nitro:build-workers && pnpm run workers:check",
+    "saas:verify": "pnpm run check && pnpm run test"
+  },
+  "dependencies": {
+    "@openelement/compiler": "1.0.0-alpha.19",
+    "@openelement/element": "1.0.0-alpha.19",
+    "@openelement/router": "1.0.0-alpha.19",
+    "@supabase/realtime-js": "2.117.2",
+    "@supabase/ssr": "0.8.0",
+    "@supabase/supabase-js": "2.117.2",
+    "vite": "8.1.6"
+  },
+  "devDependencies": {
+    "@types/node": "26.5.0",
+    "typescript": "6.0.3",
+    "@playwright/test": "1.59.1",
+    "vitest": "5.1.0",
+    "nitro": "3.0.260610-beta"
+  },
+  "packageManager": "pnpm@12.8.1",
+  "engines": {
+    "node": ">=24.2.0"
+  }
+}

@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - '@openelement/compiler@1.0.0-alpha.19'
+  - '@openelement/element@1.0.0-alpha.19'
+  - '@openelement/protocol@1.0.0-alpha.19'
+  - '@openelement/router@1.0.0-alpha.19'
